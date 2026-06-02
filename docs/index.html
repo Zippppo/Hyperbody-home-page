@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="HyperBody project page: hyperbolic anatomical priors for dense surface-to-internal prediction."
+    >
+    <title>HyperBody | Dense Surface-to-Internal Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,750&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="HyperBody home">
+        <span class="brand-mark">H</span>
+        <span>HyperBody</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="paper-title">
+        <img
+          class="hero-bg"
+          src="assets/images/hero-workflow.webp"
+          alt=""
+          aria-hidden="true"
+        >
+        <div class="hero-inner">
+          <p class="venue">ECCV 2026 Submission</p>
+          <h1 id="paper-title">
+            HyperBody: Hyperbolic Anatomical Priors for Dense Surface-to-Internal Prediction
+          </h1>
+          <p class="hero-lede">
+            A dense volumetric formulation for inferring coherent internal anatomy from the
+            external body surface, guided by anatomical ontology and hyperbolic representation
+            learning.
+          </p>
+          <div class="author-line" aria-label="Authors">
+            <span>Anonymous Authors</span>
+            <span>Surface2Internal-10K Benchmark</span>
+          </div>
+          <div class="hero-actions" aria-label="Project links">
+            <a class="action primary" href="#abstract">Read Abstract</a>
+            <a class="action" href="#results">View Results</a>
+            <a class="action disabled" aria-disabled="true">Paper PDF Soon</a>
+            <a class="action disabled" aria-disabled="true">Code Soon</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics strip" aria-label="Key metrics">
+        <div class="metric">
+          <span class="metric-value">10,771</span>
+          <span class="metric-label">paired CT-derived samples</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">70</span>
+          <span class="metric-label">dense anatomical classes</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">43.92%</span>
+          <span class="metric-label">mean Dice on test set</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">4.65 mm</span>
+          <span class="metric-label">HD95 boundary error</span>
+        </div>
+      </section>
+
+      <section id="abstract" class="section section-light">
+        <div class="section-grid">
+          <div class="section-kicker">Abstract</div>
+          <div class="section-body">
+            <h2>Surface cues are sparse. Anatomical structure is not.</h2>
+            <p>
+              Inferring internal anatomy from the external body surface is essential for clinical
+              tasks such as ultrasound scan planning, yet remains a severely under-constrained
+              inverse problem. Existing surface-to-internal prediction methods regress each
+              anatomical structure independently, lacking inter-organ exclusion constraints and
+              producing structural overlap and semantic confusion.
+            </p>
+            <p>
+              HyperBody reformulates SIP as dense volumetric completion, assigning exactly one
+              semantic label per voxel. It introduces Surface2Internal-10K, a large-scale benchmark
+              for dense SIP, and embeds structured anatomical priors into hyperbolic space through
+              an ontology-guided learning scheme. The model reaches 43.92% mDice and 4.65 mm HD95,
+              surpassing the best prior SIP method by more than 11 absolute Dice points.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="figure-feature">
+          <div>
+            <p class="section-kicker">Problem Reformulation</p>
+            <h2>From independent organ regression to dense anatomical completion.</h2>
+            <p>
+              Prior SIP approaches predict organs separately, so neighboring structures can occupy
+              the same space. HyperBody instead predicts a full volumetric label map, enforcing a
+              single anatomical identity at every voxel.
+            </p>
+          </div>
+          <button class="figure-button problem-figure" type="button" data-lightbox="assets/images/fig1-problem.webp">
+            <img
+              src="assets/images/fig1-problem.webp"
+              alt="Reformulating SIP from independent organ prediction to dense volumetric completion with anatomical priors."
+              loading="lazy"
+            >
+          </button>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="dataset">
+        <div class="dataset-layout">
+          <div class="dataset-copy">
+            <p class="section-kicker">Dataset</p>
+            <h2>Surface2Internal-10K supplies dense paired supervision at scale.</h2>
+            <p>
+              The benchmark aggregates CT volumes from public sources, completes a broad anatomical
+              label space, voxelizes labels at 4 mm isotropic spacing, and simulates clinically
+              realistic anterior body surface point clouds from virtual depth observations.
+            </p>
+          </div>
+          <div class="data-stat-grid dataset-stats" aria-label="Surface2Internal-10K scale">
+            <div class="data-stat primary-stat">
+              <span class="data-stat-value">10,771</span>
+              <span class="data-stat-label">paired surface-to-internal samples</span>
+            </div>
+            <div class="data-stat">
+              <span class="data-stat-value">70</span>
+              <span class="data-stat-label">dense anatomical classes</span>
+            </div>
+            <div class="data-stat">
+              <span class="data-stat-value">18</span>
+              <span class="data-stat-label">public CT source datasets</span>
+            </div>
+            <div class="data-stat">
+              <span class="data-stat-value">Open-source</span>
+              <span class="data-stat-label">public research benchmark</span>
+            </div>
+          </div>
+          <button class="figure-button dataset-figure" type="button" data-lightbox="assets/images/dataset-pipeline.webp">
+            <img
+              src="assets/images/dataset-pipeline.webp"
+              alt="Surface2Internal-10K construction pipeline."
+              loading="lazy"
+            >
+          </button>
+        </div>
+      </section>
+
+      <section id="method" class="section">
+        <div class="section-grid">
+          <div class="section-kicker">Method</div>
+          <div class="section-body">
+            <h2>Anatomical ontology guides hyperbolic voxel embeddings.</h2>
+            <p>
+              HyperBody couples a 3D U-Net with a hyperbolic head. A tree-guided semantic prior
+              captures organ taxonomy, while a graph-guided spatial prior captures physical contact
+              relationships. These signals form an Anatomical Ontology Graph that drives
+              anatomy-annealed negative sampling and geodesic alignment.
+            </p>
+          </div>
+        </div>
+        <button class="figure-button wide method-figure" type="button" data-lightbox="assets/images/method-workflow.webp">
+          <img
+            src="assets/images/method-workflow.webp"
+            alt="Overview of the HyperBody architecture and ontology-guided hyperbolic learning."
+            loading="lazy"
+          >
+        </button>
+        <div class="contribution-grid" aria-label="Main contributions">
+          <article class="contribution">
+            <span class="contribution-index">01</span>
+            <h3>Dense Volumetric SIP</h3>
+            <p>
+              Recasts surface-to-internal prediction as per-voxel completion, directly preventing
+              inter-organ overlap.
+            </p>
+          </article>
+          <article class="contribution">
+            <span class="contribution-index">02</span>
+            <h3>Surface2Internal-10K</h3>
+            <p>
+              Builds the first large-scale benchmark for dense SIP with 10,771 samples and 70
+              anatomical classes.
+            </p>
+          </article>
+          <article class="contribution">
+            <span class="contribution-index">03</span>
+            <h3>Hyperbolic Priors</h3>
+            <p>
+              Unifies anatomical taxonomy and spatial adjacency into ontology-guided hyperbolic
+              learning.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="results" class="section section-light">
+        <div class="section-grid">
+          <div class="section-kicker">Results</div>
+          <div class="section-body">
+            <h2>Broad gains across anatomical systems, strongest in repetitive structures.</h2>
+            <p>
+              HyperBody improves over prior SIP methods and dense SSC baselines under the same
+              split and voxel-space evaluation. The thorax gains are especially important because
+              individual ribs and vertebrae are taxonomically deep, spatially adjacent, and
+              structurally repetitive.
+            </p>
+          </div>
+        </div>
+
+        <div class="result-table-wrap" role="region" aria-label="Quantitative results table" tabindex="0">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Overall Dice</th>
+                <th>HD95</th>
+                <th>Thorax Dice</th>
+                <th>Axial Dice</th>
+                <th>Cardio Dice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LOOC</td>
+                <td>26.26</td>
+                <td>11.86</td>
+                <td>2.85</td>
+                <td>38.65</td>
+                <td>61.77</td>
+              </tr>
+              <tr>
+                <td>DPT</td>
+                <td>32.48</td>
+                <td>11.45</td>
+                <td>11.35</td>
+                <td>49.56</td>
+                <td>55.72</td>
+              </tr>
+              <tr>
+                <td>LMSCNet</td>
+                <td>34.51</td>
+                <td>7.26</td>
+                <td>13.34</td>
+                <td>49.30</td>
+                <td>65.69</td>
+              </tr>
+              <tr>
+                <td>CGFormer</td>
+                <td>39.53</td>
+                <td>5.71</td>
+                <td>19.08</td>
+                <td>54.97</td>
+                <td>68.11</td>
+              </tr>
+              <tr class="ours">
+                <td>HyperBody</td>
+                <td>43.92</td>
+                <td>4.65</td>
+                <td>23.91</td>
+                <td>60.03</td>
+                <td>71.27</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="results-figures">
+          <button class="figure-button" type="button" data-lightbox="assets/images/fig-heatmap.webp">
+            <img
+              src="assets/images/fig-heatmap.webp"
+              alt="Per-class Dice heatmap across 70 anatomical classes."
+              loading="lazy"
+            >
+          </button>
+          <button class="figure-button" type="button" data-lightbox="assets/images/fig-embedding.webp">
+            <img
+              src="assets/images/fig-embedding.webp"
+              alt="Poincare disk projection of label embeddings."
+              loading="lazy"
+            >
+          </button>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <div class="section-grid">
+          <div class="section-kicker">Gallery</div>
+          <div class="section-body">
+            <h2>Additional views for data scaling, ontology, and qualitative analysis.</h2>
+            <p>
+              The project page keeps the core paper figures visible while staying compact enough for
+              GitHub Pages. The image layout is designed to be expanded later with videos, 3D demos,
+              or released model outputs.
+            </p>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-item" type="button" data-lightbox="assets/images/fig-scaling.webp">
+            <img src="assets/images/fig-scaling.webp" alt="Data scaling analysis." loading="lazy">
+            <span>Data Scaling</span>
+          </button>
+          <button class="gallery-item" type="button" data-lightbox="assets/images/fig-contact.webp">
+            <img src="assets/images/fig-contact.webp" alt="Spatial contact graph heatmap." loading="lazy">
+            <span>Spatial Contact Prior</span>
+          </button>
+          <button class="gallery-item" type="button" data-lightbox="assets/images/fig-qualitative-1.webp">
+            <img src="assets/images/fig-qualitative-1.webp" alt="Additional qualitative result one." loading="lazy">
+            <span>Qualitative View I</span>
+          </button>
+          <button class="gallery-item" type="button" data-lightbox="assets/images/fig-qualitative-2.webp">
+            <img src="assets/images/fig-qualitative-2.webp" alt="Additional qualitative result two." loading="lazy">
+            <span>Qualitative View II</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="citation" class="section section-dark">
+        <div class="citation-layout">
+          <div>
+            <p class="section-kicker">Citation</p>
+            <h2>Reference</h2>
+            <p>
+              Replace the author list and publication fields after the camera-ready metadata is
+              finalized.
+            </p>
+          </div>
+          <pre><code>@inproceedings{hyperbody2026,
+  title = {HyperBody: Hyperbolic Anatomical Priors for Dense Surface-to-Internal Prediction},
+  author = {Anonymous Authors},
+  booktitle = {European Conference on Computer Vision},
+  year = {2026}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>HyperBody Project Page</span>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <div class="lightbox" data-lightbox-modal hidden>
+      <button class="lightbox-close" type="button" aria-label="Close image viewer">Close</button>
+      <img alt="">
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
